@@ -236,7 +236,6 @@ export type UserWhereInput = {
   createdFarms?: Prisma.FarmListRelationFilter
   joinRequests?: Prisma.FarmJoinRequestListRelationFilter
   reviewedJoinRequests?: Prisma.FarmJoinRequestListRelationFilter
-  milkProductions?: Prisma.MilkProductionListRelationFilter
   contributionsMade?: Prisma.CapitalContributionListRelationFilter
   recordedContributions?: Prisma.CapitalContributionListRelationFilter
   createdExpenses?: Prisma.ExpenseListRelationFilter
@@ -247,6 +246,9 @@ export type UserWhereInput = {
   feedPurchases?: Prisma.FeedPurchaseListRelationFilter
   feedConsumptions?: Prisma.FeedConsumptionListRelationFilter
   feedExpenses?: Prisma.FeedExpenseListRelationFilter
+  incomesReceived?: Prisma.IncomeListRelationFilter
+  recordedIncomes?: Prisma.IncomeListRelationFilter
+  milkProductions?: Prisma.MilkProductionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -267,7 +269,6 @@ export type UserOrderByWithRelationInput = {
   createdFarms?: Prisma.FarmOrderByRelationAggregateInput
   joinRequests?: Prisma.FarmJoinRequestOrderByRelationAggregateInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestOrderByRelationAggregateInput
-  milkProductions?: Prisma.MilkProductionOrderByRelationAggregateInput
   contributionsMade?: Prisma.CapitalContributionOrderByRelationAggregateInput
   recordedContributions?: Prisma.CapitalContributionOrderByRelationAggregateInput
   createdExpenses?: Prisma.ExpenseOrderByRelationAggregateInput
@@ -278,6 +279,9 @@ export type UserOrderByWithRelationInput = {
   feedPurchases?: Prisma.FeedPurchaseOrderByRelationAggregateInput
   feedConsumptions?: Prisma.FeedConsumptionOrderByRelationAggregateInput
   feedExpenses?: Prisma.FeedExpenseOrderByRelationAggregateInput
+  incomesReceived?: Prisma.IncomeOrderByRelationAggregateInput
+  recordedIncomes?: Prisma.IncomeOrderByRelationAggregateInput
+  milkProductions?: Prisma.MilkProductionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -301,7 +305,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdFarms?: Prisma.FarmListRelationFilter
   joinRequests?: Prisma.FarmJoinRequestListRelationFilter
   reviewedJoinRequests?: Prisma.FarmJoinRequestListRelationFilter
-  milkProductions?: Prisma.MilkProductionListRelationFilter
   contributionsMade?: Prisma.CapitalContributionListRelationFilter
   recordedContributions?: Prisma.CapitalContributionListRelationFilter
   createdExpenses?: Prisma.ExpenseListRelationFilter
@@ -312,6 +315,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   feedPurchases?: Prisma.FeedPurchaseListRelationFilter
   feedConsumptions?: Prisma.FeedConsumptionListRelationFilter
   feedExpenses?: Prisma.FeedExpenseListRelationFilter
+  incomesReceived?: Prisma.IncomeListRelationFilter
+  recordedIncomes?: Prisma.IncomeListRelationFilter
+  milkProductions?: Prisma.MilkProductionListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -365,7 +371,6 @@ export type UserCreateInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -376,6 +381,9 @@ export type UserCreateInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -395,7 +403,6 @@ export type UserUncheckedCreateInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -406,6 +413,9 @@ export type UserUncheckedCreateInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUpdateInput = {
@@ -425,7 +435,6 @@ export type UserUpdateInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -436,6 +445,9 @@ export type UserUpdateInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -455,7 +467,6 @@ export type UserUncheckedUpdateInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -466,6 +477,9 @@ export type UserUncheckedUpdateInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -865,6 +879,34 @@ export type UserUpdateOneRequiredWithoutFeedExpensesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFeedExpensesInput, Prisma.UserUpdateWithoutFeedExpensesInput>, Prisma.UserUncheckedUpdateWithoutFeedExpensesInput>
 }
 
+export type UserCreateNestedOneWithoutIncomesReceivedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIncomesReceivedInput, Prisma.UserUncheckedCreateWithoutIncomesReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIncomesReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutRecordedIncomesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedIncomesInput, Prisma.UserUncheckedCreateWithoutRecordedIncomesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedIncomesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutIncomesReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIncomesReceivedInput, Prisma.UserUncheckedCreateWithoutIncomesReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIncomesReceivedInput
+  upsert?: Prisma.UserUpsertWithoutIncomesReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIncomesReceivedInput, Prisma.UserUpdateWithoutIncomesReceivedInput>, Prisma.UserUncheckedUpdateWithoutIncomesReceivedInput>
+}
+
+export type UserUpdateOneRequiredWithoutRecordedIncomesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedIncomesInput, Prisma.UserUncheckedCreateWithoutRecordedIncomesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedIncomesInput
+  upsert?: Prisma.UserUpsertWithoutRecordedIncomesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecordedIncomesInput, Prisma.UserUpdateWithoutRecordedIncomesInput>, Prisma.UserUncheckedUpdateWithoutRecordedIncomesInput>
+}
+
 export type UserCreateWithoutAccountsReviewedInput = {
   id?: string
   name: string
@@ -881,7 +923,6 @@ export type UserCreateWithoutAccountsReviewedInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -892,6 +933,9 @@ export type UserCreateWithoutAccountsReviewedInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountsReviewedInput = {
@@ -910,7 +954,6 @@ export type UserUncheckedCreateWithoutAccountsReviewedInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -921,6 +964,9 @@ export type UserUncheckedCreateWithoutAccountsReviewedInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountsReviewedInput = {
@@ -944,7 +990,6 @@ export type UserCreateWithoutAccountReviewedByInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -955,6 +1000,9 @@ export type UserCreateWithoutAccountReviewedByInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountReviewedByInput = {
@@ -973,7 +1021,6 @@ export type UserUncheckedCreateWithoutAccountReviewedByInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -984,6 +1031,9 @@ export type UserUncheckedCreateWithoutAccountReviewedByInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountReviewedByInput = {
@@ -1023,7 +1073,6 @@ export type UserUpdateWithoutAccountsReviewedInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -1034,6 +1083,9 @@ export type UserUpdateWithoutAccountsReviewedInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsReviewedInput = {
@@ -1052,7 +1104,6 @@ export type UserUncheckedUpdateWithoutAccountsReviewedInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1063,6 +1114,9 @@ export type UserUncheckedUpdateWithoutAccountsReviewedInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutAccountReviewedByInput = {
@@ -1114,7 +1168,6 @@ export type UserCreateWithoutCreatedFarmsInput = {
   memberships?: Prisma.FarmMembershipCreateNestedManyWithoutUserInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -1125,6 +1178,9 @@ export type UserCreateWithoutCreatedFarmsInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedFarmsInput = {
@@ -1143,7 +1199,6 @@ export type UserUncheckedCreateWithoutCreatedFarmsInput = {
   memberships?: Prisma.FarmMembershipUncheckedCreateNestedManyWithoutUserInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1154,6 +1209,9 @@ export type UserUncheckedCreateWithoutCreatedFarmsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedFarmsInput = {
@@ -1188,7 +1246,6 @@ export type UserUpdateWithoutCreatedFarmsInput = {
   memberships?: Prisma.FarmMembershipUpdateManyWithoutUserNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -1199,6 +1256,9 @@ export type UserUpdateWithoutCreatedFarmsInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedFarmsInput = {
@@ -1217,7 +1277,6 @@ export type UserUncheckedUpdateWithoutCreatedFarmsInput = {
   memberships?: Prisma.FarmMembershipUncheckedUpdateManyWithoutUserNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1228,6 +1287,9 @@ export type UserUncheckedUpdateWithoutCreatedFarmsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutMembershipsInput = {
@@ -1246,7 +1308,6 @@ export type UserCreateWithoutMembershipsInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -1257,6 +1318,9 @@ export type UserCreateWithoutMembershipsInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -1275,7 +1339,6 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1286,6 +1349,9 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -1320,7 +1386,6 @@ export type UserUpdateWithoutMembershipsInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -1331,6 +1396,9 @@ export type UserUpdateWithoutMembershipsInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -1349,7 +1417,6 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1360,6 +1427,9 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutJoinRequestsInput = {
@@ -1378,7 +1448,6 @@ export type UserCreateWithoutJoinRequestsInput = {
   memberships?: Prisma.FarmMembershipCreateNestedManyWithoutUserInput
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -1389,6 +1458,9 @@ export type UserCreateWithoutJoinRequestsInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutJoinRequestsInput = {
@@ -1407,7 +1479,6 @@ export type UserUncheckedCreateWithoutJoinRequestsInput = {
   memberships?: Prisma.FarmMembershipUncheckedCreateNestedManyWithoutUserInput
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1418,6 +1489,9 @@ export type UserUncheckedCreateWithoutJoinRequestsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutJoinRequestsInput = {
@@ -1441,7 +1515,6 @@ export type UserCreateWithoutReviewedJoinRequestsInput = {
   memberships?: Prisma.FarmMembershipCreateNestedManyWithoutUserInput
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -1452,6 +1525,9 @@ export type UserCreateWithoutReviewedJoinRequestsInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutReviewedJoinRequestsInput = {
@@ -1470,7 +1546,6 @@ export type UserUncheckedCreateWithoutReviewedJoinRequestsInput = {
   memberships?: Prisma.FarmMembershipUncheckedCreateNestedManyWithoutUserInput
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1481,6 +1556,9 @@ export type UserUncheckedCreateWithoutReviewedJoinRequestsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutReviewedJoinRequestsInput = {
@@ -1515,7 +1593,6 @@ export type UserUpdateWithoutJoinRequestsInput = {
   memberships?: Prisma.FarmMembershipUpdateManyWithoutUserNestedInput
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -1526,6 +1603,9 @@ export type UserUpdateWithoutJoinRequestsInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJoinRequestsInput = {
@@ -1544,7 +1624,6 @@ export type UserUncheckedUpdateWithoutJoinRequestsInput = {
   memberships?: Prisma.FarmMembershipUncheckedUpdateManyWithoutUserNestedInput
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1555,6 +1634,9 @@ export type UserUncheckedUpdateWithoutJoinRequestsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutReviewedJoinRequestsInput = {
@@ -1584,7 +1666,6 @@ export type UserUpdateWithoutReviewedJoinRequestsInput = {
   memberships?: Prisma.FarmMembershipUpdateManyWithoutUserNestedInput
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -1595,6 +1676,9 @@ export type UserUpdateWithoutReviewedJoinRequestsInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedJoinRequestsInput = {
@@ -1613,7 +1697,6 @@ export type UserUncheckedUpdateWithoutReviewedJoinRequestsInput = {
   memberships?: Prisma.FarmMembershipUncheckedUpdateManyWithoutUserNestedInput
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1624,6 +1707,9 @@ export type UserUncheckedUpdateWithoutReviewedJoinRequestsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutContributionsMadeInput = {
@@ -1643,7 +1729,6 @@ export type UserCreateWithoutContributionsMadeInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensePayments?: Prisma.ExpensePaymentCreateNestedManyWithoutPartnerInput
@@ -1653,6 +1738,9 @@ export type UserCreateWithoutContributionsMadeInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutContributionsMadeInput = {
@@ -1672,7 +1760,6 @@ export type UserUncheckedCreateWithoutContributionsMadeInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensePayments?: Prisma.ExpensePaymentUncheckedCreateNestedManyWithoutPartnerInput
@@ -1682,6 +1769,9 @@ export type UserUncheckedCreateWithoutContributionsMadeInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutContributionsMadeInput = {
@@ -1706,7 +1796,6 @@ export type UserCreateWithoutRecordedContributionsInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
   expensePayments?: Prisma.ExpensePaymentCreateNestedManyWithoutPartnerInput
@@ -1716,6 +1805,9 @@ export type UserCreateWithoutRecordedContributionsInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedContributionsInput = {
@@ -1735,7 +1827,6 @@ export type UserUncheckedCreateWithoutRecordedContributionsInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
   expensePayments?: Prisma.ExpensePaymentUncheckedCreateNestedManyWithoutPartnerInput
@@ -1745,6 +1836,9 @@ export type UserUncheckedCreateWithoutRecordedContributionsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedContributionsInput = {
@@ -1780,7 +1874,6 @@ export type UserUpdateWithoutContributionsMadeInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensePayments?: Prisma.ExpensePaymentUpdateManyWithoutPartnerNestedInput
@@ -1790,6 +1883,9 @@ export type UserUpdateWithoutContributionsMadeInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutContributionsMadeInput = {
@@ -1809,7 +1905,6 @@ export type UserUncheckedUpdateWithoutContributionsMadeInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensePayments?: Prisma.ExpensePaymentUncheckedUpdateManyWithoutPartnerNestedInput
@@ -1819,6 +1914,9 @@ export type UserUncheckedUpdateWithoutContributionsMadeInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutRecordedContributionsInput = {
@@ -1849,7 +1947,6 @@ export type UserUpdateWithoutRecordedContributionsInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
   expensePayments?: Prisma.ExpensePaymentUpdateManyWithoutPartnerNestedInput
@@ -1859,6 +1956,9 @@ export type UserUpdateWithoutRecordedContributionsInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedContributionsInput = {
@@ -1878,7 +1978,6 @@ export type UserUncheckedUpdateWithoutRecordedContributionsInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
   expensePayments?: Prisma.ExpensePaymentUncheckedUpdateManyWithoutPartnerNestedInput
@@ -1888,6 +1987,9 @@ export type UserUncheckedUpdateWithoutRecordedContributionsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutCreatedExpensesInput = {
@@ -1907,7 +2009,6 @@ export type UserCreateWithoutCreatedExpensesInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   expensePayments?: Prisma.ExpensePaymentCreateNestedManyWithoutPartnerInput
@@ -1917,6 +2018,9 @@ export type UserCreateWithoutCreatedExpensesInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedExpensesInput = {
@@ -1936,7 +2040,6 @@ export type UserUncheckedCreateWithoutCreatedExpensesInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   expensePayments?: Prisma.ExpensePaymentUncheckedCreateNestedManyWithoutPartnerInput
@@ -1946,6 +2049,9 @@ export type UserUncheckedCreateWithoutCreatedExpensesInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedExpensesInput = {
@@ -1981,7 +2087,6 @@ export type UserUpdateWithoutCreatedExpensesInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   expensePayments?: Prisma.ExpensePaymentUpdateManyWithoutPartnerNestedInput
@@ -1991,6 +2096,9 @@ export type UserUpdateWithoutCreatedExpensesInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedExpensesInput = {
@@ -2010,7 +2118,6 @@ export type UserUncheckedUpdateWithoutCreatedExpensesInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   expensePayments?: Prisma.ExpensePaymentUncheckedUpdateManyWithoutPartnerNestedInput
@@ -2020,6 +2127,9 @@ export type UserUncheckedUpdateWithoutCreatedExpensesInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutExpensePaymentsInput = {
@@ -2039,7 +2149,6 @@ export type UserCreateWithoutExpensePaymentsInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -2049,6 +2158,9 @@ export type UserCreateWithoutExpensePaymentsInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutExpensePaymentsInput = {
@@ -2068,7 +2180,6 @@ export type UserUncheckedCreateWithoutExpensePaymentsInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2078,6 +2189,9 @@ export type UserUncheckedCreateWithoutExpensePaymentsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutExpensePaymentsInput = {
@@ -2102,7 +2216,6 @@ export type UserCreateWithoutRecordedPaymentsInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -2112,6 +2225,9 @@ export type UserCreateWithoutRecordedPaymentsInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutRecordedPaymentsInput = {
@@ -2131,7 +2247,6 @@ export type UserUncheckedCreateWithoutRecordedPaymentsInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2141,6 +2256,9 @@ export type UserUncheckedCreateWithoutRecordedPaymentsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutRecordedPaymentsInput = {
@@ -2176,7 +2294,6 @@ export type UserUpdateWithoutExpensePaymentsInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -2186,6 +2303,9 @@ export type UserUpdateWithoutExpensePaymentsInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutExpensePaymentsInput = {
@@ -2205,7 +2325,6 @@ export type UserUncheckedUpdateWithoutExpensePaymentsInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2215,6 +2334,9 @@ export type UserUncheckedUpdateWithoutExpensePaymentsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUpsertWithoutRecordedPaymentsInput = {
@@ -2245,7 +2367,6 @@ export type UserUpdateWithoutRecordedPaymentsInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -2255,6 +2376,9 @@ export type UserUpdateWithoutRecordedPaymentsInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedPaymentsInput = {
@@ -2274,7 +2398,6 @@ export type UserUncheckedUpdateWithoutRecordedPaymentsInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2284,6 +2407,9 @@ export type UserUncheckedUpdateWithoutRecordedPaymentsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutFinancialIncomesInput = {
@@ -2303,7 +2429,6 @@ export type UserCreateWithoutFinancialIncomesInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -2313,6 +2438,9 @@ export type UserCreateWithoutFinancialIncomesInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutFinancialIncomesInput = {
@@ -2332,7 +2460,6 @@ export type UserUncheckedCreateWithoutFinancialIncomesInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2342,6 +2469,9 @@ export type UserUncheckedCreateWithoutFinancialIncomesInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutFinancialIncomesInput = {
@@ -2377,7 +2507,6 @@ export type UserUpdateWithoutFinancialIncomesInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -2387,6 +2516,9 @@ export type UserUpdateWithoutFinancialIncomesInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFinancialIncomesInput = {
@@ -2406,7 +2538,6 @@ export type UserUncheckedUpdateWithoutFinancialIncomesInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2416,6 +2547,9 @@ export type UserUncheckedUpdateWithoutFinancialIncomesInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutMilkProductionsInput = {
@@ -2445,6 +2579,8 @@ export type UserCreateWithoutMilkProductionsInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutMilkProductionsInput = {
@@ -2474,6 +2610,8 @@ export type UserUncheckedCreateWithoutMilkProductionsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutMilkProductionsInput = {
@@ -2519,6 +2657,8 @@ export type UserUpdateWithoutMilkProductionsInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMilkProductionsInput = {
@@ -2548,6 +2688,8 @@ export type UserUncheckedUpdateWithoutMilkProductionsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutFeedItemsInput = {
@@ -2567,7 +2709,6 @@ export type UserCreateWithoutFeedItemsInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -2577,6 +2718,9 @@ export type UserCreateWithoutFeedItemsInput = {
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutFeedItemsInput = {
@@ -2596,7 +2740,6 @@ export type UserUncheckedCreateWithoutFeedItemsInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2606,6 +2749,9 @@ export type UserUncheckedCreateWithoutFeedItemsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutFeedItemsInput = {
@@ -2641,7 +2787,6 @@ export type UserUpdateWithoutFeedItemsInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -2651,6 +2796,9 @@ export type UserUpdateWithoutFeedItemsInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFeedItemsInput = {
@@ -2670,7 +2818,6 @@ export type UserUncheckedUpdateWithoutFeedItemsInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2680,6 +2827,9 @@ export type UserUncheckedUpdateWithoutFeedItemsInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutFeedPurchasesInput = {
@@ -2699,7 +2849,6 @@ export type UserCreateWithoutFeedPurchasesInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -2709,6 +2858,9 @@ export type UserCreateWithoutFeedPurchasesInput = {
   feedItems?: Prisma.FeedItemCreateNestedManyWithoutCreatedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutFeedPurchasesInput = {
@@ -2728,7 +2880,6 @@ export type UserUncheckedCreateWithoutFeedPurchasesInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2738,6 +2889,9 @@ export type UserUncheckedCreateWithoutFeedPurchasesInput = {
   feedItems?: Prisma.FeedItemUncheckedCreateNestedManyWithoutCreatedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutFeedPurchasesInput = {
@@ -2773,7 +2927,6 @@ export type UserUpdateWithoutFeedPurchasesInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -2783,6 +2936,9 @@ export type UserUpdateWithoutFeedPurchasesInput = {
   feedItems?: Prisma.FeedItemUpdateManyWithoutCreatedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFeedPurchasesInput = {
@@ -2802,7 +2958,6 @@ export type UserUncheckedUpdateWithoutFeedPurchasesInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2812,6 +2967,9 @@ export type UserUncheckedUpdateWithoutFeedPurchasesInput = {
   feedItems?: Prisma.FeedItemUncheckedUpdateManyWithoutCreatedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutFeedConsumptionsInput = {
@@ -2831,7 +2989,6 @@ export type UserCreateWithoutFeedConsumptionsInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -2841,6 +2998,9 @@ export type UserCreateWithoutFeedConsumptionsInput = {
   feedItems?: Prisma.FeedItemCreateNestedManyWithoutCreatedByInput
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutFeedConsumptionsInput = {
@@ -2860,7 +3020,6 @@ export type UserUncheckedCreateWithoutFeedConsumptionsInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2870,6 +3029,9 @@ export type UserUncheckedCreateWithoutFeedConsumptionsInput = {
   feedItems?: Prisma.FeedItemUncheckedCreateNestedManyWithoutCreatedByInput
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutFeedConsumptionsInput = {
@@ -2905,7 +3067,6 @@ export type UserUpdateWithoutFeedConsumptionsInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -2915,6 +3076,9 @@ export type UserUpdateWithoutFeedConsumptionsInput = {
   feedItems?: Prisma.FeedItemUpdateManyWithoutCreatedByNestedInput
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFeedConsumptionsInput = {
@@ -2934,7 +3098,6 @@ export type UserUncheckedUpdateWithoutFeedConsumptionsInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2944,6 +3107,9 @@ export type UserUncheckedUpdateWithoutFeedConsumptionsInput = {
   feedItems?: Prisma.FeedItemUncheckedUpdateManyWithoutCreatedByNestedInput
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateWithoutFeedExpensesInput = {
@@ -2963,7 +3129,6 @@ export type UserCreateWithoutFeedExpensesInput = {
   createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
@@ -2973,6 +3138,9 @@ export type UserCreateWithoutFeedExpensesInput = {
   feedItems?: Prisma.FeedItemCreateNestedManyWithoutCreatedByInput
   feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserUncheckedCreateWithoutFeedExpensesInput = {
@@ -2992,7 +3160,6 @@ export type UserUncheckedCreateWithoutFeedExpensesInput = {
   createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
-  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
   contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
   recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
   createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3002,6 +3169,9 @@ export type UserUncheckedCreateWithoutFeedExpensesInput = {
   feedItems?: Prisma.FeedItemUncheckedCreateNestedManyWithoutCreatedByInput
   feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
 }
 
 export type UserCreateOrConnectWithoutFeedExpensesInput = {
@@ -3037,7 +3207,6 @@ export type UserUpdateWithoutFeedExpensesInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -3047,6 +3216,9 @@ export type UserUpdateWithoutFeedExpensesInput = {
   feedItems?: Prisma.FeedItemUpdateManyWithoutCreatedByNestedInput
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFeedExpensesInput = {
@@ -3066,7 +3238,6 @@ export type UserUncheckedUpdateWithoutFeedExpensesInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3076,6 +3247,289 @@ export type UserUncheckedUpdateWithoutFeedExpensesInput = {
   feedItems?: Prisma.FeedItemUncheckedUpdateManyWithoutCreatedByNestedInput
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserCreateWithoutIncomesReceivedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  isSuperAdmin?: boolean
+  accountStatus?: $Enums.AccountStatus
+  accountReviewedAt?: Date | string | null
+  accountReviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountReviewedBy?: Prisma.UserCreateNestedOneWithoutAccountsReviewedInput
+  accountsReviewed?: Prisma.UserCreateNestedManyWithoutAccountReviewedByInput
+  memberships?: Prisma.FarmMembershipCreateNestedManyWithoutUserInput
+  createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
+  joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
+  reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
+  contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
+  recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
+  createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
+  expensePayments?: Prisma.ExpensePaymentCreateNestedManyWithoutPartnerInput
+  recordedPayments?: Prisma.ExpensePaymentCreateNestedManyWithoutRecordedByInput
+  financialIncomes?: Prisma.FinancialIncomeCreateNestedManyWithoutRecordedByInput
+  feedItems?: Prisma.FeedItemCreateNestedManyWithoutCreatedByInput
+  feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
+  feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
+  feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  recordedIncomes?: Prisma.IncomeCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserUncheckedCreateWithoutIncomesReceivedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  isSuperAdmin?: boolean
+  accountStatus?: $Enums.AccountStatus
+  accountReviewedById?: string | null
+  accountReviewedAt?: Date | string | null
+  accountReviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountsReviewed?: Prisma.UserUncheckedCreateNestedManyWithoutAccountReviewedByInput
+  memberships?: Prisma.FarmMembershipUncheckedCreateNestedManyWithoutUserInput
+  createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
+  joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
+  recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
+  createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
+  expensePayments?: Prisma.ExpensePaymentUncheckedCreateNestedManyWithoutPartnerInput
+  recordedPayments?: Prisma.ExpensePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  financialIncomes?: Prisma.FinancialIncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  feedItems?: Prisma.FeedItemUncheckedCreateNestedManyWithoutCreatedByInput
+  feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
+  feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
+  feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedIncomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserCreateOrConnectWithoutIncomesReceivedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutIncomesReceivedInput, Prisma.UserUncheckedCreateWithoutIncomesReceivedInput>
+}
+
+export type UserCreateWithoutRecordedIncomesInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  isSuperAdmin?: boolean
+  accountStatus?: $Enums.AccountStatus
+  accountReviewedAt?: Date | string | null
+  accountReviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountReviewedBy?: Prisma.UserCreateNestedOneWithoutAccountsReviewedInput
+  accountsReviewed?: Prisma.UserCreateNestedManyWithoutAccountReviewedByInput
+  memberships?: Prisma.FarmMembershipCreateNestedManyWithoutUserInput
+  createdFarms?: Prisma.FarmCreateNestedManyWithoutCreatedByInput
+  joinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutUserInput
+  reviewedJoinRequests?: Prisma.FarmJoinRequestCreateNestedManyWithoutReviewedByInput
+  contributionsMade?: Prisma.CapitalContributionCreateNestedManyWithoutPartnerInput
+  recordedContributions?: Prisma.CapitalContributionCreateNestedManyWithoutRecordedByInput
+  createdExpenses?: Prisma.ExpenseCreateNestedManyWithoutCreatedByInput
+  expensePayments?: Prisma.ExpensePaymentCreateNestedManyWithoutPartnerInput
+  recordedPayments?: Prisma.ExpensePaymentCreateNestedManyWithoutRecordedByInput
+  financialIncomes?: Prisma.FinancialIncomeCreateNestedManyWithoutRecordedByInput
+  feedItems?: Prisma.FeedItemCreateNestedManyWithoutCreatedByInput
+  feedPurchases?: Prisma.FeedPurchaseCreateNestedManyWithoutRecordedByInput
+  feedConsumptions?: Prisma.FeedConsumptionCreateNestedManyWithoutRecordedByInput
+  feedExpenses?: Prisma.FeedExpenseCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeCreateNestedManyWithoutPartnerInput
+  milkProductions?: Prisma.MilkProductionCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserUncheckedCreateWithoutRecordedIncomesInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  isSuperAdmin?: boolean
+  accountStatus?: $Enums.AccountStatus
+  accountReviewedById?: string | null
+  accountReviewedAt?: Date | string | null
+  accountReviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountsReviewed?: Prisma.UserUncheckedCreateNestedManyWithoutAccountReviewedByInput
+  memberships?: Prisma.FarmMembershipUncheckedCreateNestedManyWithoutUserInput
+  createdFarms?: Prisma.FarmUncheckedCreateNestedManyWithoutCreatedByInput
+  joinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutUserInput
+  reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  contributionsMade?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutPartnerInput
+  recordedContributions?: Prisma.CapitalContributionUncheckedCreateNestedManyWithoutRecordedByInput
+  createdExpenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutCreatedByInput
+  expensePayments?: Prisma.ExpensePaymentUncheckedCreateNestedManyWithoutPartnerInput
+  recordedPayments?: Prisma.ExpensePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  financialIncomes?: Prisma.FinancialIncomeUncheckedCreateNestedManyWithoutRecordedByInput
+  feedItems?: Prisma.FeedItemUncheckedCreateNestedManyWithoutCreatedByInput
+  feedPurchases?: Prisma.FeedPurchaseUncheckedCreateNestedManyWithoutRecordedByInput
+  feedConsumptions?: Prisma.FeedConsumptionUncheckedCreateNestedManyWithoutRecordedByInput
+  feedExpenses?: Prisma.FeedExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+  incomesReceived?: Prisma.IncomeUncheckedCreateNestedManyWithoutPartnerInput
+  milkProductions?: Prisma.MilkProductionUncheckedCreateNestedManyWithoutRecordedByInput
+}
+
+export type UserCreateOrConnectWithoutRecordedIncomesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedIncomesInput, Prisma.UserUncheckedCreateWithoutRecordedIncomesInput>
+}
+
+export type UserUpsertWithoutIncomesReceivedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIncomesReceivedInput, Prisma.UserUncheckedUpdateWithoutIncomesReceivedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIncomesReceivedInput, Prisma.UserUncheckedCreateWithoutIncomesReceivedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutIncomesReceivedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIncomesReceivedInput, Prisma.UserUncheckedUpdateWithoutIncomesReceivedInput>
+}
+
+export type UserUpdateWithoutIncomesReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  accountReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accountReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountReviewedBy?: Prisma.UserUpdateOneWithoutAccountsReviewedNestedInput
+  accountsReviewed?: Prisma.UserUpdateManyWithoutAccountReviewedByNestedInput
+  memberships?: Prisma.FarmMembershipUpdateManyWithoutUserNestedInput
+  createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
+  joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
+  reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
+  contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
+  recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
+  createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
+  expensePayments?: Prisma.ExpensePaymentUpdateManyWithoutPartnerNestedInput
+  recordedPayments?: Prisma.ExpensePaymentUpdateManyWithoutRecordedByNestedInput
+  financialIncomes?: Prisma.FinancialIncomeUpdateManyWithoutRecordedByNestedInput
+  feedItems?: Prisma.FeedItemUpdateManyWithoutCreatedByNestedInput
+  feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
+  feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
+  feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutIncomesReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  accountReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accountReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountsReviewed?: Prisma.UserUncheckedUpdateManyWithoutAccountReviewedByNestedInput
+  memberships?: Prisma.FarmMembershipUncheckedUpdateManyWithoutUserNestedInput
+  createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
+  joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
+  expensePayments?: Prisma.ExpensePaymentUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedPayments?: Prisma.ExpensePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  financialIncomes?: Prisma.FinancialIncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  feedItems?: Prisma.FeedItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
+  feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
+  feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUpsertWithoutRecordedIncomesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRecordedIncomesInput, Prisma.UserUncheckedUpdateWithoutRecordedIncomesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedIncomesInput, Prisma.UserUncheckedCreateWithoutRecordedIncomesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRecordedIncomesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRecordedIncomesInput, Prisma.UserUncheckedUpdateWithoutRecordedIncomesInput>
+}
+
+export type UserUpdateWithoutRecordedIncomesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  accountReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accountReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountReviewedBy?: Prisma.UserUpdateOneWithoutAccountsReviewedNestedInput
+  accountsReviewed?: Prisma.UserUpdateManyWithoutAccountReviewedByNestedInput
+  memberships?: Prisma.FarmMembershipUpdateManyWithoutUserNestedInput
+  createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
+  joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
+  reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
+  contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
+  recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
+  createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
+  expensePayments?: Prisma.ExpensePaymentUpdateManyWithoutPartnerNestedInput
+  recordedPayments?: Prisma.ExpensePaymentUpdateManyWithoutRecordedByNestedInput
+  financialIncomes?: Prisma.FinancialIncomeUpdateManyWithoutRecordedByNestedInput
+  feedItems?: Prisma.FeedItemUpdateManyWithoutCreatedByNestedInput
+  feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
+  feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
+  feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRecordedIncomesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isSuperAdmin?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accountStatus?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  accountReviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accountReviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountsReviewed?: Prisma.UserUncheckedUpdateManyWithoutAccountReviewedByNestedInput
+  memberships?: Prisma.FarmMembershipUncheckedUpdateManyWithoutUserNestedInput
+  createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
+  joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
+  reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
+  expensePayments?: Prisma.ExpensePaymentUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedPayments?: Prisma.ExpensePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  financialIncomes?: Prisma.FinancialIncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  feedItems?: Prisma.FeedItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
+  feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
+  feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserCreateManyAccountReviewedByInput = {
@@ -3107,7 +3561,6 @@ export type UserUpdateWithoutAccountReviewedByInput = {
   createdFarms?: Prisma.FarmUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUpdateManyWithoutCreatedByNestedInput
@@ -3118,6 +3571,9 @@ export type UserUpdateWithoutAccountReviewedByInput = {
   feedPurchases?: Prisma.FeedPurchaseUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountReviewedByInput = {
@@ -3136,7 +3592,6 @@ export type UserUncheckedUpdateWithoutAccountReviewedByInput = {
   createdFarms?: Prisma.FarmUncheckedUpdateManyWithoutCreatedByNestedInput
   joinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutUserNestedInput
   reviewedJoinRequests?: Prisma.FarmJoinRequestUncheckedUpdateManyWithoutReviewedByNestedInput
-  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
   contributionsMade?: Prisma.CapitalContributionUncheckedUpdateManyWithoutPartnerNestedInput
   recordedContributions?: Prisma.CapitalContributionUncheckedUpdateManyWithoutRecordedByNestedInput
   createdExpenses?: Prisma.ExpenseUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3147,6 +3602,9 @@ export type UserUncheckedUpdateWithoutAccountReviewedByInput = {
   feedPurchases?: Prisma.FeedPurchaseUncheckedUpdateManyWithoutRecordedByNestedInput
   feedConsumptions?: Prisma.FeedConsumptionUncheckedUpdateManyWithoutRecordedByNestedInput
   feedExpenses?: Prisma.FeedExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+  incomesReceived?: Prisma.IncomeUncheckedUpdateManyWithoutPartnerNestedInput
+  recordedIncomes?: Prisma.IncomeUncheckedUpdateManyWithoutRecordedByNestedInput
+  milkProductions?: Prisma.MilkProductionUncheckedUpdateManyWithoutRecordedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutAccountReviewedByInput = {
@@ -3173,7 +3631,6 @@ export type UserCountOutputType = {
   createdFarms: number
   joinRequests: number
   reviewedJoinRequests: number
-  milkProductions: number
   contributionsMade: number
   recordedContributions: number
   createdExpenses: number
@@ -3184,6 +3641,9 @@ export type UserCountOutputType = {
   feedPurchases: number
   feedConsumptions: number
   feedExpenses: number
+  incomesReceived: number
+  recordedIncomes: number
+  milkProductions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3192,7 +3652,6 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   createdFarms?: boolean | UserCountOutputTypeCountCreatedFarmsArgs
   joinRequests?: boolean | UserCountOutputTypeCountJoinRequestsArgs
   reviewedJoinRequests?: boolean | UserCountOutputTypeCountReviewedJoinRequestsArgs
-  milkProductions?: boolean | UserCountOutputTypeCountMilkProductionsArgs
   contributionsMade?: boolean | UserCountOutputTypeCountContributionsMadeArgs
   recordedContributions?: boolean | UserCountOutputTypeCountRecordedContributionsArgs
   createdExpenses?: boolean | UserCountOutputTypeCountCreatedExpensesArgs
@@ -3203,6 +3662,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   feedPurchases?: boolean | UserCountOutputTypeCountFeedPurchasesArgs
   feedConsumptions?: boolean | UserCountOutputTypeCountFeedConsumptionsArgs
   feedExpenses?: boolean | UserCountOutputTypeCountFeedExpensesArgs
+  incomesReceived?: boolean | UserCountOutputTypeCountIncomesReceivedArgs
+  recordedIncomes?: boolean | UserCountOutputTypeCountRecordedIncomesArgs
+  milkProductions?: boolean | UserCountOutputTypeCountMilkProductionsArgs
 }
 
 /**
@@ -3248,13 +3710,6 @@ export type UserCountOutputTypeCountJoinRequestsArgs<ExtArgs extends runtime.Typ
  */
 export type UserCountOutputTypeCountReviewedJoinRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.FarmJoinRequestWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountMilkProductionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.MilkProductionWhereInput
 }
 
 /**
@@ -3327,6 +3782,27 @@ export type UserCountOutputTypeCountFeedExpensesArgs<ExtArgs extends runtime.Typ
   where?: Prisma.FeedExpenseWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIncomesReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IncomeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRecordedIncomesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IncomeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMilkProductionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MilkProductionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3346,7 +3822,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdFarms?: boolean | Prisma.User$createdFarmsArgs<ExtArgs>
   joinRequests?: boolean | Prisma.User$joinRequestsArgs<ExtArgs>
   reviewedJoinRequests?: boolean | Prisma.User$reviewedJoinRequestsArgs<ExtArgs>
-  milkProductions?: boolean | Prisma.User$milkProductionsArgs<ExtArgs>
   contributionsMade?: boolean | Prisma.User$contributionsMadeArgs<ExtArgs>
   recordedContributions?: boolean | Prisma.User$recordedContributionsArgs<ExtArgs>
   createdExpenses?: boolean | Prisma.User$createdExpensesArgs<ExtArgs>
@@ -3357,6 +3832,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   feedPurchases?: boolean | Prisma.User$feedPurchasesArgs<ExtArgs>
   feedConsumptions?: boolean | Prisma.User$feedConsumptionsArgs<ExtArgs>
   feedExpenses?: boolean | Prisma.User$feedExpensesArgs<ExtArgs>
+  incomesReceived?: boolean | Prisma.User$incomesReceivedArgs<ExtArgs>
+  recordedIncomes?: boolean | Prisma.User$recordedIncomesArgs<ExtArgs>
+  milkProductions?: boolean | Prisma.User$milkProductionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3412,7 +3890,6 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdFarms?: boolean | Prisma.User$createdFarmsArgs<ExtArgs>
   joinRequests?: boolean | Prisma.User$joinRequestsArgs<ExtArgs>
   reviewedJoinRequests?: boolean | Prisma.User$reviewedJoinRequestsArgs<ExtArgs>
-  milkProductions?: boolean | Prisma.User$milkProductionsArgs<ExtArgs>
   contributionsMade?: boolean | Prisma.User$contributionsMadeArgs<ExtArgs>
   recordedContributions?: boolean | Prisma.User$recordedContributionsArgs<ExtArgs>
   createdExpenses?: boolean | Prisma.User$createdExpensesArgs<ExtArgs>
@@ -3423,6 +3900,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   feedPurchases?: boolean | Prisma.User$feedPurchasesArgs<ExtArgs>
   feedConsumptions?: boolean | Prisma.User$feedConsumptionsArgs<ExtArgs>
   feedExpenses?: boolean | Prisma.User$feedExpensesArgs<ExtArgs>
+  incomesReceived?: boolean | Prisma.User$incomesReceivedArgs<ExtArgs>
+  recordedIncomes?: boolean | Prisma.User$recordedIncomesArgs<ExtArgs>
+  milkProductions?: boolean | Prisma.User$milkProductionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3441,7 +3921,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdFarms: Prisma.$FarmPayload<ExtArgs>[]
     joinRequests: Prisma.$FarmJoinRequestPayload<ExtArgs>[]
     reviewedJoinRequests: Prisma.$FarmJoinRequestPayload<ExtArgs>[]
-    milkProductions: Prisma.$MilkProductionPayload<ExtArgs>[]
     contributionsMade: Prisma.$CapitalContributionPayload<ExtArgs>[]
     recordedContributions: Prisma.$CapitalContributionPayload<ExtArgs>[]
     createdExpenses: Prisma.$ExpensePayload<ExtArgs>[]
@@ -3452,6 +3931,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     feedPurchases: Prisma.$FeedPurchasePayload<ExtArgs>[]
     feedConsumptions: Prisma.$FeedConsumptionPayload<ExtArgs>[]
     feedExpenses: Prisma.$FeedExpensePayload<ExtArgs>[]
+    incomesReceived: Prisma.$IncomePayload<ExtArgs>[]
+    recordedIncomes: Prisma.$IncomePayload<ExtArgs>[]
+    milkProductions: Prisma.$MilkProductionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3865,7 +4347,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   createdFarms<T extends Prisma.User$createdFarmsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdFarmsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   joinRequests<T extends Prisma.User$joinRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$joinRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmJoinRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewedJoinRequests<T extends Prisma.User$reviewedJoinRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedJoinRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FarmJoinRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  milkProductions<T extends Prisma.User$milkProductionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$milkProductionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MilkProductionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   contributionsMade<T extends Prisma.User$contributionsMadeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$contributionsMadeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CapitalContributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recordedContributions<T extends Prisma.User$recordedContributionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedContributionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CapitalContributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdExpenses<T extends Prisma.User$createdExpensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdExpensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3876,6 +4357,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   feedPurchases<T extends Prisma.User$feedPurchasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$feedPurchasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeedPurchasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   feedConsumptions<T extends Prisma.User$feedConsumptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$feedConsumptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeedConsumptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   feedExpenses<T extends Prisma.User$feedExpensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$feedExpensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeedExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  incomesReceived<T extends Prisma.User$incomesReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$incomesReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncomePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recordedIncomes<T extends Prisma.User$recordedIncomesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedIncomesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncomePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  milkProductions<T extends Prisma.User$milkProductionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$milkProductionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MilkProductionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4456,30 +4940,6 @@ export type User$reviewedJoinRequestsArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
- * User.milkProductions
- */
-export type User$milkProductionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the MilkProduction
-   */
-  select?: Prisma.MilkProductionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the MilkProduction
-   */
-  omit?: Prisma.MilkProductionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MilkProductionInclude<ExtArgs> | null
-  where?: Prisma.MilkProductionWhereInput
-  orderBy?: Prisma.MilkProductionOrderByWithRelationInput | Prisma.MilkProductionOrderByWithRelationInput[]
-  cursor?: Prisma.MilkProductionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.MilkProductionScalarFieldEnum | Prisma.MilkProductionScalarFieldEnum[]
-}
-
-/**
  * User.contributionsMade
  */
 export type User$contributionsMadeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4717,6 +5177,78 @@ export type User$feedExpensesArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.FeedExpenseScalarFieldEnum | Prisma.FeedExpenseScalarFieldEnum[]
+}
+
+/**
+ * User.incomesReceived
+ */
+export type User$incomesReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Income
+   */
+  select?: Prisma.IncomeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Income
+   */
+  omit?: Prisma.IncomeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IncomeInclude<ExtArgs> | null
+  where?: Prisma.IncomeWhereInput
+  orderBy?: Prisma.IncomeOrderByWithRelationInput | Prisma.IncomeOrderByWithRelationInput[]
+  cursor?: Prisma.IncomeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IncomeScalarFieldEnum | Prisma.IncomeScalarFieldEnum[]
+}
+
+/**
+ * User.recordedIncomes
+ */
+export type User$recordedIncomesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Income
+   */
+  select?: Prisma.IncomeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Income
+   */
+  omit?: Prisma.IncomeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IncomeInclude<ExtArgs> | null
+  where?: Prisma.IncomeWhereInput
+  orderBy?: Prisma.IncomeOrderByWithRelationInput | Prisma.IncomeOrderByWithRelationInput[]
+  cursor?: Prisma.IncomeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IncomeScalarFieldEnum | Prisma.IncomeScalarFieldEnum[]
+}
+
+/**
+ * User.milkProductions
+ */
+export type User$milkProductionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MilkProduction
+   */
+  select?: Prisma.MilkProductionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MilkProduction
+   */
+  omit?: Prisma.MilkProductionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MilkProductionInclude<ExtArgs> | null
+  where?: Prisma.MilkProductionWhereInput
+  orderBy?: Prisma.MilkProductionOrderByWithRelationInput | Prisma.MilkProductionOrderByWithRelationInput[]
+  cursor?: Prisma.MilkProductionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MilkProductionScalarFieldEnum | Prisma.MilkProductionScalarFieldEnum[]
 }
 
 /**

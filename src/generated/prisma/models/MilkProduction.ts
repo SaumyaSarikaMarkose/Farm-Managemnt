@@ -27,21 +27,24 @@ export type AggregateMilkProduction = {
 }
 
 export type MilkProductionAvgAggregateOutputType = {
-  morningYield: runtime.Decimal | null
-  eveningYield: runtime.Decimal | null
+  morningMilk: runtime.Decimal | null
+  eveningMilk: runtime.Decimal | null
+  totalMilk: runtime.Decimal | null
 }
 
 export type MilkProductionSumAggregateOutputType = {
-  morningYield: runtime.Decimal | null
-  eveningYield: runtime.Decimal | null
+  morningMilk: runtime.Decimal | null
+  eveningMilk: runtime.Decimal | null
+  totalMilk: runtime.Decimal | null
 }
 
 export type MilkProductionMinAggregateOutputType = {
   id: string | null
   cowId: string | null
   productionDate: Date | null
-  morningYield: runtime.Decimal | null
-  eveningYield: runtime.Decimal | null
+  morningMilk: runtime.Decimal | null
+  eveningMilk: runtime.Decimal | null
+  totalMilk: runtime.Decimal | null
   notes: string | null
   recordedById: string | null
   createdAt: Date | null
@@ -52,8 +55,9 @@ export type MilkProductionMaxAggregateOutputType = {
   id: string | null
   cowId: string | null
   productionDate: Date | null
-  morningYield: runtime.Decimal | null
-  eveningYield: runtime.Decimal | null
+  morningMilk: runtime.Decimal | null
+  eveningMilk: runtime.Decimal | null
+  totalMilk: runtime.Decimal | null
   notes: string | null
   recordedById: string | null
   createdAt: Date | null
@@ -64,8 +68,9 @@ export type MilkProductionCountAggregateOutputType = {
   id: number
   cowId: number
   productionDate: number
-  morningYield: number
-  eveningYield: number
+  morningMilk: number
+  eveningMilk: number
+  totalMilk: number
   notes: number
   recordedById: number
   createdAt: number
@@ -75,21 +80,24 @@ export type MilkProductionCountAggregateOutputType = {
 
 
 export type MilkProductionAvgAggregateInputType = {
-  morningYield?: true
-  eveningYield?: true
+  morningMilk?: true
+  eveningMilk?: true
+  totalMilk?: true
 }
 
 export type MilkProductionSumAggregateInputType = {
-  morningYield?: true
-  eveningYield?: true
+  morningMilk?: true
+  eveningMilk?: true
+  totalMilk?: true
 }
 
 export type MilkProductionMinAggregateInputType = {
   id?: true
   cowId?: true
   productionDate?: true
-  morningYield?: true
-  eveningYield?: true
+  morningMilk?: true
+  eveningMilk?: true
+  totalMilk?: true
   notes?: true
   recordedById?: true
   createdAt?: true
@@ -100,8 +108,9 @@ export type MilkProductionMaxAggregateInputType = {
   id?: true
   cowId?: true
   productionDate?: true
-  morningYield?: true
-  eveningYield?: true
+  morningMilk?: true
+  eveningMilk?: true
+  totalMilk?: true
   notes?: true
   recordedById?: true
   createdAt?: true
@@ -112,8 +121,9 @@ export type MilkProductionCountAggregateInputType = {
   id?: true
   cowId?: true
   productionDate?: true
-  morningYield?: true
-  eveningYield?: true
+  morningMilk?: true
+  eveningMilk?: true
+  totalMilk?: true
   notes?: true
   recordedById?: true
   createdAt?: true
@@ -211,8 +221,9 @@ export type MilkProductionGroupByOutputType = {
   id: string
   cowId: string
   productionDate: Date
-  morningYield: runtime.Decimal | null
-  eveningYield: runtime.Decimal | null
+  morningMilk: runtime.Decimal
+  eveningMilk: runtime.Decimal
+  totalMilk: runtime.Decimal
   notes: string | null
   recordedById: string
   createdAt: Date
@@ -246,8 +257,9 @@ export type MilkProductionWhereInput = {
   id?: Prisma.StringFilter<"MilkProduction"> | string
   cowId?: Prisma.StringFilter<"MilkProduction"> | string
   productionDate?: Prisma.DateTimeFilter<"MilkProduction"> | Date | string
-  morningYield?: Prisma.DecimalNullableFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.DecimalNullableFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.StringNullableFilter<"MilkProduction"> | string | null
   recordedById?: Prisma.StringFilter<"MilkProduction"> | string
   createdAt?: Prisma.DateTimeFilter<"MilkProduction"> | Date | string
@@ -260,8 +272,9 @@ export type MilkProductionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   cowId?: Prisma.SortOrder
   productionDate?: Prisma.SortOrder
-  morningYield?: Prisma.SortOrderInput | Prisma.SortOrder
-  eveningYield?: Prisma.SortOrderInput | Prisma.SortOrder
+  morningMilk?: Prisma.SortOrder
+  eveningMilk?: Prisma.SortOrder
+  totalMilk?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -278,8 +291,9 @@ export type MilkProductionWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.MilkProductionWhereInput | Prisma.MilkProductionWhereInput[]
   cowId?: Prisma.StringFilter<"MilkProduction"> | string
   productionDate?: Prisma.DateTimeFilter<"MilkProduction"> | Date | string
-  morningYield?: Prisma.DecimalNullableFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.DecimalNullableFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.StringNullableFilter<"MilkProduction"> | string | null
   recordedById?: Prisma.StringFilter<"MilkProduction"> | string
   createdAt?: Prisma.DateTimeFilter<"MilkProduction"> | Date | string
@@ -292,8 +306,9 @@ export type MilkProductionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   cowId?: Prisma.SortOrder
   productionDate?: Prisma.SortOrder
-  morningYield?: Prisma.SortOrderInput | Prisma.SortOrder
-  eveningYield?: Prisma.SortOrderInput | Prisma.SortOrder
+  morningMilk?: Prisma.SortOrder
+  eveningMilk?: Prisma.SortOrder
+  totalMilk?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -312,8 +327,9 @@ export type MilkProductionScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"MilkProduction"> | string
   cowId?: Prisma.StringWithAggregatesFilter<"MilkProduction"> | string
   productionDate?: Prisma.DateTimeWithAggregatesFilter<"MilkProduction"> | Date | string
-  morningYield?: Prisma.DecimalNullableWithAggregatesFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.DecimalNullableWithAggregatesFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalWithAggregatesFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalWithAggregatesFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalWithAggregatesFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.StringNullableWithAggregatesFilter<"MilkProduction"> | string | null
   recordedById?: Prisma.StringWithAggregatesFilter<"MilkProduction"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MilkProduction"> | Date | string
@@ -323,8 +339,9 @@ export type MilkProductionScalarWhereWithAggregatesInput = {
 export type MilkProductionCreateInput = {
   id?: string
   productionDate: Date | string
-  morningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -336,8 +353,9 @@ export type MilkProductionUncheckedCreateInput = {
   id?: string
   cowId: string
   productionDate: Date | string
-  morningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   recordedById: string
   createdAt?: Date | string
@@ -347,8 +365,9 @@ export type MilkProductionUncheckedCreateInput = {
 export type MilkProductionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  morningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -360,8 +379,9 @@ export type MilkProductionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cowId?: Prisma.StringFieldUpdateOperationsInput | string
   productionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  morningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -372,8 +392,9 @@ export type MilkProductionCreateManyInput = {
   id?: string
   cowId: string
   productionDate: Date | string
-  morningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   recordedById: string
   createdAt?: Date | string
@@ -383,8 +404,9 @@ export type MilkProductionCreateManyInput = {
 export type MilkProductionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  morningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -394,8 +416,9 @@ export type MilkProductionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cowId?: Prisma.StringFieldUpdateOperationsInput | string
   productionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  morningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -421,8 +444,9 @@ export type MilkProductionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   cowId?: Prisma.SortOrder
   productionDate?: Prisma.SortOrder
-  morningYield?: Prisma.SortOrder
-  eveningYield?: Prisma.SortOrder
+  morningMilk?: Prisma.SortOrder
+  eveningMilk?: Prisma.SortOrder
+  totalMilk?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -430,16 +454,18 @@ export type MilkProductionCountOrderByAggregateInput = {
 }
 
 export type MilkProductionAvgOrderByAggregateInput = {
-  morningYield?: Prisma.SortOrder
-  eveningYield?: Prisma.SortOrder
+  morningMilk?: Prisma.SortOrder
+  eveningMilk?: Prisma.SortOrder
+  totalMilk?: Prisma.SortOrder
 }
 
 export type MilkProductionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   cowId?: Prisma.SortOrder
   productionDate?: Prisma.SortOrder
-  morningYield?: Prisma.SortOrder
-  eveningYield?: Prisma.SortOrder
+  morningMilk?: Prisma.SortOrder
+  eveningMilk?: Prisma.SortOrder
+  totalMilk?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -450,8 +476,9 @@ export type MilkProductionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   cowId?: Prisma.SortOrder
   productionDate?: Prisma.SortOrder
-  morningYield?: Prisma.SortOrder
-  eveningYield?: Prisma.SortOrder
+  morningMilk?: Prisma.SortOrder
+  eveningMilk?: Prisma.SortOrder
+  totalMilk?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   recordedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -459,8 +486,9 @@ export type MilkProductionMinOrderByAggregateInput = {
 }
 
 export type MilkProductionSumOrderByAggregateInput = {
-  morningYield?: Prisma.SortOrder
-  eveningYield?: Prisma.SortOrder
+  morningMilk?: Prisma.SortOrder
+  eveningMilk?: Prisma.SortOrder
+  totalMilk?: Prisma.SortOrder
 }
 
 export type MilkProductionCreateNestedManyWithoutRecordedByInput = {
@@ -550,8 +578,9 @@ export type MilkProductionUncheckedUpdateManyWithoutCowNestedInput = {
 export type MilkProductionCreateWithoutRecordedByInput = {
   id?: string
   productionDate: Date | string
-  morningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -562,8 +591,9 @@ export type MilkProductionUncheckedCreateWithoutRecordedByInput = {
   id?: string
   cowId: string
   productionDate: Date | string
-  morningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -602,8 +632,9 @@ export type MilkProductionScalarWhereInput = {
   id?: Prisma.StringFilter<"MilkProduction"> | string
   cowId?: Prisma.StringFilter<"MilkProduction"> | string
   productionDate?: Prisma.DateTimeFilter<"MilkProduction"> | Date | string
-  morningYield?: Prisma.DecimalNullableFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.DecimalNullableFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalFilter<"MilkProduction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.StringNullableFilter<"MilkProduction"> | string | null
   recordedById?: Prisma.StringFilter<"MilkProduction"> | string
   createdAt?: Prisma.DateTimeFilter<"MilkProduction"> | Date | string
@@ -613,8 +644,9 @@ export type MilkProductionScalarWhereInput = {
 export type MilkProductionCreateWithoutCowInput = {
   id?: string
   productionDate: Date | string
-  morningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -624,8 +656,9 @@ export type MilkProductionCreateWithoutCowInput = {
 export type MilkProductionUncheckedCreateWithoutCowInput = {
   id?: string
   productionDate: Date | string
-  morningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   recordedById: string
   createdAt?: Date | string
@@ -662,8 +695,9 @@ export type MilkProductionCreateManyRecordedByInput = {
   id?: string
   cowId: string
   productionDate: Date | string
-  morningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -672,8 +706,9 @@ export type MilkProductionCreateManyRecordedByInput = {
 export type MilkProductionUpdateWithoutRecordedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  morningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -684,8 +719,9 @@ export type MilkProductionUncheckedUpdateWithoutRecordedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cowId?: Prisma.StringFieldUpdateOperationsInput | string
   productionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  morningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -695,8 +731,9 @@ export type MilkProductionUncheckedUpdateManyWithoutRecordedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cowId?: Prisma.StringFieldUpdateOperationsInput | string
   productionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  morningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -705,8 +742,9 @@ export type MilkProductionUncheckedUpdateManyWithoutRecordedByInput = {
 export type MilkProductionCreateManyCowInput = {
   id?: string
   productionDate: Date | string
-  morningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   recordedById: string
   createdAt?: Date | string
@@ -716,8 +754,9 @@ export type MilkProductionCreateManyCowInput = {
 export type MilkProductionUpdateWithoutCowInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  morningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -727,8 +766,9 @@ export type MilkProductionUpdateWithoutCowInput = {
 export type MilkProductionUncheckedUpdateWithoutCowInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  morningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -738,8 +778,9 @@ export type MilkProductionUncheckedUpdateWithoutCowInput = {
 export type MilkProductionUncheckedUpdateManyWithoutCowInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  morningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  eveningYield?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  morningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  eveningMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalMilk?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordedById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -752,8 +793,9 @@ export type MilkProductionSelect<ExtArgs extends runtime.Types.Extensions.Intern
   id?: boolean
   cowId?: boolean
   productionDate?: boolean
-  morningYield?: boolean
-  eveningYield?: boolean
+  morningMilk?: boolean
+  eveningMilk?: boolean
+  totalMilk?: boolean
   notes?: boolean
   recordedById?: boolean
   createdAt?: boolean
@@ -766,8 +808,9 @@ export type MilkProductionSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   id?: boolean
   cowId?: boolean
   productionDate?: boolean
-  morningYield?: boolean
-  eveningYield?: boolean
+  morningMilk?: boolean
+  eveningMilk?: boolean
+  totalMilk?: boolean
   notes?: boolean
   recordedById?: boolean
   createdAt?: boolean
@@ -780,8 +823,9 @@ export type MilkProductionSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   id?: boolean
   cowId?: boolean
   productionDate?: boolean
-  morningYield?: boolean
-  eveningYield?: boolean
+  morningMilk?: boolean
+  eveningMilk?: boolean
+  totalMilk?: boolean
   notes?: boolean
   recordedById?: boolean
   createdAt?: boolean
@@ -794,15 +838,16 @@ export type MilkProductionSelectScalar = {
   id?: boolean
   cowId?: boolean
   productionDate?: boolean
-  morningYield?: boolean
-  eveningYield?: boolean
+  morningMilk?: boolean
+  eveningMilk?: boolean
+  totalMilk?: boolean
   notes?: boolean
   recordedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type MilkProductionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cowId" | "productionDate" | "morningYield" | "eveningYield" | "notes" | "recordedById" | "createdAt" | "updatedAt", ExtArgs["result"]["milkProduction"]>
+export type MilkProductionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cowId" | "productionDate" | "morningMilk" | "eveningMilk" | "totalMilk" | "notes" | "recordedById" | "createdAt" | "updatedAt", ExtArgs["result"]["milkProduction"]>
 export type MilkProductionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cow?: boolean | Prisma.CowDefaultArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -826,8 +871,9 @@ export type $MilkProductionPayload<ExtArgs extends runtime.Types.Extensions.Inte
     id: string
     cowId: string
     productionDate: Date
-    morningYield: runtime.Decimal | null
-    eveningYield: runtime.Decimal | null
+    morningMilk: runtime.Decimal
+    eveningMilk: runtime.Decimal
+    totalMilk: runtime.Decimal
     notes: string | null
     recordedById: string
     createdAt: Date
@@ -1260,8 +1306,9 @@ export interface MilkProductionFieldRefs {
   readonly id: Prisma.FieldRef<"MilkProduction", 'String'>
   readonly cowId: Prisma.FieldRef<"MilkProduction", 'String'>
   readonly productionDate: Prisma.FieldRef<"MilkProduction", 'DateTime'>
-  readonly morningYield: Prisma.FieldRef<"MilkProduction", 'Decimal'>
-  readonly eveningYield: Prisma.FieldRef<"MilkProduction", 'Decimal'>
+  readonly morningMilk: Prisma.FieldRef<"MilkProduction", 'Decimal'>
+  readonly eveningMilk: Prisma.FieldRef<"MilkProduction", 'Decimal'>
+  readonly totalMilk: Prisma.FieldRef<"MilkProduction", 'Decimal'>
   readonly notes: Prisma.FieldRef<"MilkProduction", 'String'>
   readonly recordedById: Prisma.FieldRef<"MilkProduction", 'String'>
   readonly createdAt: Prisma.FieldRef<"MilkProduction", 'DateTime'>

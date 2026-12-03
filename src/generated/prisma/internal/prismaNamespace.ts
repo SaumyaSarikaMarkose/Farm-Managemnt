@@ -410,7 +410,8 @@ export const ModelName = {
   FeedItem: 'FeedItem',
   FeedPurchase: 'FeedPurchase',
   FeedConsumption: 'FeedConsumption',
-  FeedExpense: 'FeedExpense'
+  FeedExpense: 'FeedExpense',
+  Income: 'Income'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -426,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "farm" | "farmMembership" | "farmJoinRequest" | "capitalContribution" | "expense" | "expensePayment" | "financialIncome" | "cow" | "milkProduction" | "feedItem" | "feedPurchase" | "feedConsumption" | "feedExpense"
+    modelProps: "user" | "farm" | "farmMembership" | "farmJoinRequest" | "capitalContribution" | "expense" | "expensePayment" | "financialIncome" | "cow" | "milkProduction" | "feedItem" | "feedPurchase" | "feedConsumption" | "feedExpense" | "income"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1466,6 +1467,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Income: {
+      payload: Prisma.$IncomePayload<ExtArgs>
+      fields: Prisma.IncomeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.IncomeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncomePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.IncomeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncomePayload>
+        }
+        findFirst: {
+          args: Prisma.IncomeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncomePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.IncomeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncomePayload>
+        }
+        findMany: {
+          args: Prisma.IncomeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncomePayload>[]
+        }
+        create: {
+          args: Prisma.IncomeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncomePayload>
+        }
+        createMany: {
+          args: Prisma.IncomeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.IncomeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncomePayload>[]
+        }
+        delete: {
+          args: Prisma.IncomeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncomePayload>
+        }
+        update: {
+          args: Prisma.IncomeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncomePayload>
+        }
+        deleteMany: {
+          args: Prisma.IncomeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.IncomeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.IncomeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncomePayload>[]
+        }
+        upsert: {
+          args: Prisma.IncomeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IncomePayload>
+        }
+        aggregate: {
+          args: Prisma.IncomeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIncome>
+        }
+        groupBy: {
+          args: Prisma.IncomeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncomeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.IncomeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IncomeCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1663,8 +1738,9 @@ export const MilkProductionScalarFieldEnum = {
   id: 'id',
   cowId: 'cowId',
   productionDate: 'productionDate',
-  morningYield: 'morningYield',
-  eveningYield: 'eveningYield',
+  morningMilk: 'morningMilk',
+  eveningMilk: 'eveningMilk',
+  totalMilk: 'totalMilk',
   notes: 'notes',
   recordedById: 'recordedById',
   createdAt: 'createdAt',
@@ -1736,6 +1812,23 @@ export const FeedExpenseScalarFieldEnum = {
 } as const
 
 export type FeedExpenseScalarFieldEnum = (typeof FeedExpenseScalarFieldEnum)[keyof typeof FeedExpenseScalarFieldEnum]
+
+
+export const IncomeScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  recordedById: 'recordedById',
+  category: 'category',
+  amount: 'amount',
+  incomeDate: 'incomeDate',
+  description: 'description',
+  reference: 'reference',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type IncomeScalarFieldEnum = (typeof IncomeScalarFieldEnum)[keyof typeof IncomeScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1986,6 +2079,20 @@ export type ListEnumCowStageFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
 
 
 /**
+ * Reference to a field of type 'IncomeCategory'
+ */
+export type EnumIncomeCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IncomeCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'IncomeCategory[]'
+ */
+export type ListEnumIncomeCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IncomeCategory[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -2163,6 +2270,7 @@ export type GlobalOmitConfig = {
   feedPurchase?: Prisma.FeedPurchaseOmit
   feedConsumption?: Prisma.FeedConsumptionOmit
   feedExpense?: Prisma.FeedExpenseOmit
+  income?: Prisma.IncomeOmit
 }
 
 /* Types for Logging */

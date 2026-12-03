@@ -2,6 +2,7 @@ import { Router } from "express";
 import { FarmMemberController } from "./farm-member.controller.js";
 import { authenticate } from "../../middleware/auth.middleware.js";
 import { requireSuperAdmin } from "../../middleware/require-super-admin.middleware.js";
+import { getPartnerPaymentSummary } from '../payments/payment.controller.js'
 
 const router = Router();
 
@@ -31,5 +32,8 @@ router.get(
   "/members",
   FarmMemberController.getMembers
 )
+
+
+router.get('/:id/payment-summary', getPartnerPaymentSummary);
 
 export default router;

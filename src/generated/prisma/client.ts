@@ -111,3 +111,8 @@ export type FeedConsumption = Prisma.FeedConsumptionModel
  * 
  */
 export type FeedExpense = Prisma.FeedExpenseModel
+/**
+ * Model Income
+ * 
+ */
+export type Income = Prisma.IncomeModel

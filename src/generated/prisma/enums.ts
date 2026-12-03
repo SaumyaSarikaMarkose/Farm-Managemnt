@@ -61,9 +61,14 @@ export const ExpenseCategory = {
   FEED: 'FEED',
   MEDICINE: 'MEDICINE',
   VETERINARY: 'VETERINARY',
+  BREEDING: 'BREEDING',
   SALARY: 'SALARY',
-  ELECTRICITY: 'ELECTRICITY',
-  TRANSPORT: 'TRANSPORT',
+  UTILITIES: 'UTILITIES',
+  LABOUR: 'LABOUR',
+  TRANSPORTATION: 'TRANSPORTATION',
+  AGRICULTURE: 'AGRICULTURE',
+  CLEANING: 'CLEANING',
+  ADMINISTRATION: 'ADMINISTRATION',
   EQUIPMENT: 'EQUIPMENT',
   MAINTENANCE: 'MAINTENANCE',
   OTHER: 'OTHER'
@@ -119,3 +124,14 @@ export const CowReproductiveStatus = {
 } as const
 
 export type CowReproductiveStatus = (typeof CowReproductiveStatus)[keyof typeof CowReproductiveStatus]
+
+
+export const IncomeCategory = {
+  MILK_SALE: 'MILK_SALE',
+  COW_SALE: 'COW_SALE',
+  CALF_SALE: 'CALF_SALE',
+  MANURE_SALE: 'MANURE_SALE',
+  OTHER: 'OTHER'
+} as const
+
+export type IncomeCategory = (typeof IncomeCategory)[keyof typeof IncomeCategory]

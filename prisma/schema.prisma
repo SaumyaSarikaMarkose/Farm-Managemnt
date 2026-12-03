@@ -48,9 +48,14 @@ enum ExpenseCategory {
   FEED
   MEDICINE
   VETERINARY
+  BREEDING
   SALARY
-  ELECTRICITY
-  TRANSPORT
+  UTILITIES
+  LABOUR
+  TRANSPORTATION
+  AGRICULTURE
+  CLEANING
+  ADMINISTRATION
   EQUIPMENT
   MAINTENANCE
   OTHER
@@ -90,6 +95,14 @@ enum CowReproductiveStatus {
   DRY
 }
 
+enum IncomeCategory {
+  MILK_SALE
+  COW_SALE
+  CALF_SALE
+  MANURE_SALE
+  OTHER
+}
+
 // ==========================================
 // USER
 // ==========================================
@@ -122,9 +135,6 @@ model User {
   joinRequests         FarmJoinRequest[] @relation("JoinRequestApplicant")
   reviewedJoinRequests FarmJoinRequest[] @relation("JoinRequestReviewer")
 
-  // Milk production
-  milkProductions MilkProduction[] @relation("MilkProductionRecorder")
-
   // Capital contributions
   contributionsMade     CapitalContribution[] @relation("ContributionPartner")
   recordedContributions CapitalContribution[] @relation("ContributionRecorder")
@@ -137,13 +147,18 @@ model User {
   recordedPayments ExpensePayment[] @relation("ExpensePaymentRecorder")
 
   // Financial income
-  financialIncomes FinancialIncome[] @relation("IncomeRecorder")
+  financialIncomes FinancialIncome[] @relation("FinancialIncomeRecorder")
 
   // Feed management
   feedItems        FeedItem[]
   feedPurchases    FeedPurchase[]    @relation("FeedPurchaseRecorder")
   feedConsumptions FeedConsumption[] @relation("FeedConsumptionRecorder")
   feedExpenses     FeedExpense[]     @relation("FeedExpenseRecorder")
+
+  incomesReceived Income[] @relation("IncomePartner")
+  recordedIncomes Income[] @relation("IncomeRecorder")
+
+  milkProductions MilkProduction[] @relation("MilkProductionRecorder")
 
   @@index([isSuperAdmin])
   @@index([accountStatus, createdAt])
@@ -314,16 +329,15 @@ model ExpensePayment {
 // ==========================================
 
 model FinancialIncome {
-  id          String       @id @default(cuid())
-  title       String
-  description String?
-  category    String       @default("OTHER")
-  amount      Decimal      @db.Decimal(12, 2)
-  incomeDate  DateTime     @default(now())
-  status      RecordStatus @default(DRAFT)
-
+  id           String       @id @default(cuid())
+  title        String
+  description  String?
+  category     String       @default("OTHER")
+  amount       Decimal      @db.Decimal(12, 2)
+  incomeDate   DateTime     @default(now())
+  status       RecordStatus @default(DRAFT)
   recordedById String
-  recordedBy   User   @relation("IncomeRecorder", fields: [recordedById], references: [id], onDelete: Restrict)
+  recordedBy   User         @relation("FinancialIncomeRecorder", fields: [recordedById], references: [id], onDelete: Restrict)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -370,8 +384,8 @@ model Cow {
 
   // Existing management details
   // Existing management details
-status CowStatus @default(ACTIVE)
-stage  CowStage  @default(HEIFER)
+  status CowStatus @default(ACTIVE)
+  stage  CowStage  @default(HEIFER)
 
   photoUrl    String?
   description String?
@@ -401,10 +415,11 @@ model MilkProduction {
   cowId String
   cow   Cow    @relation(fields: [cowId], references: [id], onDelete: Restrict)
 
-  productionDate DateTime @db.Date
+  productionDate DateTime
 
-  morningYield Decimal? @db.Decimal(10, 2)
-  eveningYield Decimal? @db.Decimal(10, 2)
+  morningMilk Decimal @default(0) @db.Decimal(8, 2)
+  eveningMilk Decimal @default(0) @db.Decimal(8, 2)
+  totalMilk   Decimal @default(0) @db.Decimal(8, 2)
 
   notes String?
 
@@ -416,6 +431,7 @@ model MilkProduction {
 
   @@unique([cowId, productionDate])
   @@index([productionDate])
+  @@index([cowId])
   @@index([recordedById])
 }
 
@@ -516,4 +532,29 @@ model FeedExpense {
 
   @@index([expenseDate])
   @@index([category])
+}
+
+model Income {
+  id        String @id @default(cuid())
+  partnerId String
+  partner   User   @relation("IncomePartner", fields: [partnerId], references: [id])
+
+  recordedById String
+  recordedBy   User   @relation("IncomeRecorder", fields: [recordedById], references: [id])
+
+  category    IncomeCategory
+  amount      Decimal        @db.Decimal(12, 2)
+  incomeDate  DateTime
+  description String?
+  reference   String?
+  status      RecordStatus   @default(DRAFT)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([partnerId])
+  @@index([recordedById])
+  @@index([category])
+  @@index([incomeDate])
+  @@index([status])
 }

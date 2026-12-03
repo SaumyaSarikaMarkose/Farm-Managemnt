@@ -7,12 +7,15 @@ import { notFoundHandler } from "./middleware/not-found.middleware.js";
 import adminRoutes from "./modules/admin/admin.routes.js";
 import cowRoutes from "./modules/cows/cow.routes.js";
 import farmRoutes from "./modules/admin/farm-member.routes.js"
-import farmRoute from "./modules/farm/farm.routes.js";
-import milkProductionRoutes from "./modules/milkProduction/milk.production.routes.js";
-import feedRoutes from "./modules/feeds/feed.routes.js";
-import financialRoutes from "./modules/financial/financial.routes.js";
-import reportsRoutes from "./modules/reports/reports.routes.js";
+import capitalRoutes from "./modules/capital-contributions/capital-contribution.routes.js"
+
 import cors from 'cors';
+import expenseRoutes from "./modules/expenses/expense.routes.js";
+import paymentRoutes from "./modules/payments/payment.routes.js";
+import incomeRoutes from "./modules/incomes/income.routes.js";
+import milkProductionRoutes from "./modules/milk-production/milk-production.routes.js";
+import feedRoutes from "./modules/feed/feed.routes.js";
+
 const app = express();
 
 
@@ -44,11 +47,16 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/admin", adminRoutes);
 app.use("/api/cows", cowRoutes);
 app.use("/admin",farmRoutes);
-app.use("/api/farms",farmRoute);
-app.use("/api/milk-production", milkProductionRoutes);
-app.use("/api/feed", feedRoutes);
-app.use("/api/financial", financialRoutes);
-app.use("/api/reports", reportsRoutes);
+app.use("/capital",capitalRoutes);
+app.use('/expenses', expenseRoutes);
+
+app.use('/expenses', paymentRoutes);
+
+app.use('/incomes', incomeRoutes);
+app.use('/milk-production', milkProductionRoutes);
+
+app.use('/feed', feedRoutes);
+
 
 app.use(notFoundHandler);
 app.use(errorMiddleware );

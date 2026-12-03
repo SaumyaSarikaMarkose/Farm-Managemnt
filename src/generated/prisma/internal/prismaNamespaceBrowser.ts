@@ -64,7 +64,8 @@ export const ModelName = {
   FeedItem: 'FeedItem',
   FeedPurchase: 'FeedPurchase',
   FeedConsumption: 'FeedConsumption',
-  FeedExpense: 'FeedExpense'
+  FeedExpense: 'FeedExpense',
+  Income: 'Income'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -241,8 +242,9 @@ export const MilkProductionScalarFieldEnum = {
   id: 'id',
   cowId: 'cowId',
   productionDate: 'productionDate',
-  morningYield: 'morningYield',
-  eveningYield: 'eveningYield',
+  morningMilk: 'morningMilk',
+  eveningMilk: 'eveningMilk',
+  totalMilk: 'totalMilk',
   notes: 'notes',
   recordedById: 'recordedById',
   createdAt: 'createdAt',
@@ -314,6 +316,23 @@ export const FeedExpenseScalarFieldEnum = {
 } as const
 
 export type FeedExpenseScalarFieldEnum = (typeof FeedExpenseScalarFieldEnum)[keyof typeof FeedExpenseScalarFieldEnum]
+
+
+export const IncomeScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  recordedById: 'recordedById',
+  category: 'category',
+  amount: 'amount',
+  incomeDate: 'incomeDate',
+  description: 'description',
+  reference: 'reference',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type IncomeScalarFieldEnum = (typeof IncomeScalarFieldEnum)[keyof typeof IncomeScalarFieldEnum]
 
 
 export const SortOrder = {
